@@ -61,7 +61,6 @@ function formatNumber(id) {
  * @returns {string}
  */
 function getFrenchName(names) {
-  // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getFrenchName ».
   return names.find((n) => n.language === 'fr').name;
 }
 
