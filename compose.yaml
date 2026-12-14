@@ -1,0 +1,39 @@
+# Steps 8 and 9: the containers of the Pokédex, described once.
+# Levels: ★ easy, ★★ medium. Instructions: step 8 and step 9 pages, section given in each TODO.
+
+services:
+  # Step 8: the database, in a container.
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: pokedex
+    ports:
+      - "3307:3306" # your computer:the container
+    volumes:
+      - db-data:/var/lib/mysql # the data survives the container
+      - ./database:/docker-entrypoint-initdb.d:ro # pokedex.sql, imported at the first start
+    healthcheck: # "healthy" once MariaDB accepts connections
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+
+  # Step 9: the application, built from the Dockerfile.
+  app:
+    build: .
+    # Step 10: the name of the image on Docker Hub. Replace ton-compte with your Docker Hub username.
+    # docker compose build, then docker compose push app.
+    image: ton-compte/pokedex:1.0
+    # On a Mac with an M chip, uncomment the next line: compose then builds the image for the servers (amd64),
+    # even with docker compose up --build, and the pushed tag never becomes an ARM image.
+    # platform: linux/amd64
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db # the name of the service is its address in the compose network
+      DB_PASSWORD: pokedex
+    depends_on:
+      db:
+        condition: service_healthy # wait for MariaDB before starting
+
+volumes:
+  db-data:

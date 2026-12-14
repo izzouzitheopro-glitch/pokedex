@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokédex · Tests</title>
+  <script>
+    // Today's tests (provided). Open this page in your browser and follow the dashboard.
+    window.TEST_CONFIG = {
+      "title": "Mercredi · Docker",
+      "chapterBase": "https://formation.mickaellambert.fr/projects/pokedex/",
+      "steps": {
+        "4": {
+          "chapter": "04-php-page/"
+        },
+        "5": {
+          "chapter": "05-database/"
+        },
+        "6": {
+          "chapter": "06-session/"
+        },
+        "7": {
+          "chapter": "07-save-team/"
+        },
+        "8": {
+          "chapter": "08-database-container/"
+        },
+        "9": {
+          "chapter": "09-compose/"
+        }
+      },
+      "files": [],
+      "tests": [
+        "tests/http.js",
+        "tests/step-4.test.js",
+        "tests/step-5.test.js",
+        "tests/step-6.test.js",
+        "tests/step-7.test.js",
+        "tests/step-8.test.js",
+        "tests/step-9.test.js"
+      ],
+      "markers": {},
+      "needsServer": "http://localhost/pokedex/tests.html avec XAMPP (http://localhost:8080/pokedex/tests.html si ton Apache est sur le port 8080), http://localhost:8888/pokedex/tests.html avec MAMP, ou http://localhost:8080/tests.html avec Docker (étape 9)."
+    };
+  </script>
+  <link rel="stylesheet" href="tests/test-dashboard.css">
+  <script src="tests/test-dashboard.js"></script>
+</head>
+<body data-filter="all">
+  <header class="topbar">
+    <span class="logo" aria-hidden="true">m/l</span>
+    <div class="brand">
+      <h1 class="brand-name">Pokédex · Mes tests</h1>
+      <span class="day" id="day"></span>
+    </div>
+    <span class="spacer"></span>
+    <span class="last-run" id="last-run" role="status"></span>
+    <label class="auto"><input type="checkbox" id="auto-rerun"> Relancer en revenant sur l’onglet</label>
+    <a class="button button-primary" id="run-all" href="?">▶ Lancer tous les tests</a>
+  </header>
+  <div class="layout">
+    <aside class="side">
+      <div id="load-errors" role="alert"></div>
+      <section class="panel score" aria-label="Score">
+        <div class="score-row">
+          <div class="gauge" id="gauge">
+            <div class="gauge-text"><span class="gauge-value" id="gauge-value">…</span><span class="gauge-label">tests réussis</span></div>
+          </div>
+          <div class="levels" id="levels"></div>
+        </div>
+        <p class="tip">Les ★ d’abord : ils valident l’essentiel de l’étape. Les ★★★ sont pour aller plus loin.</p>
+      </section>
+      <nav class="panel steps" id="steps" aria-label="Étapes"></nav>
+      <div class="filters" role="group" aria-label="Filtrer les tests">
+        <button class="filter is-active" data-filter-button="all" id="count-all">Tous</button>
+        <button class="filter filter-ko" data-filter-button="ko" id="count-ko">À faire</button>
+        <button class="filter filter-ok" data-filter-button="ok" id="count-ok">Réussis</button>
+        <button class="filter" data-filter-button="skipped" id="count-skipped" hidden>Non lancés</button>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="main-head">
+        <div class="main-title">
+          <p class="kicker" id="step-kicker"></p>
+          <h2 class="step-title" id="step-title"></h2>
+          <code class="step-files" id="step-files"></code>
+        </div>
+        <a class="button button-dark" id="run-step" href="?">▶ Lancer l’étape</a>
+        <a class="button button-link" id="open-chapter" href="#" target="_blank">Ouvrir le chapitre ↗</a>
+      </div>
+      <div id="tests" aria-live="polite"></div>
+    </main>
+  </div>
+</body>
+</html>
