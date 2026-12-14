@@ -39,7 +39,7 @@ const STAT_LABELS = {
  * @returns {string}
  */
 function formatNumber(id) {
-  // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatNumber ».
+   return String(id).padStart(3, '0');
 }
 
 /**
@@ -62,6 +62,7 @@ function formatNumber(id) {
  */
 function getFrenchName(names) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getFrenchName ».
+  return names.find((n) => n.language === 'fr').name;
 }
 
 /**
@@ -86,7 +87,8 @@ function getFrenchName(names) {
  * @returns {string}
  */
 function getImage(sprites) {
-  // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getImage ».
+  return sprites.other['official-artwork'].front_default;
+
 }
 
 // ---------- ★★ Une fonction par champ, puis l'assemblage ----------
@@ -106,7 +108,8 @@ function getImage(sprites) {
  * @returns {string}
  */
 function formatHeight(decimeters) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+   const meters = decimeters / 10;
+  return `${meters.toLocaleString('fr-FR', { minimumFractionDigits: 1 })} m` ;
 }
 
 /**
@@ -124,7 +127,8 @@ function formatHeight(decimeters) {
  * @returns {string}
  */
 function formatWeight(hectograms) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+   const kilo = hectograms / 10;
+  return `${kilo.toLocaleString('fr-FR', { minimumFractionDigits: 1 })} kg` ;
 }
 
 /**
@@ -152,7 +156,9 @@ function formatWeight(hectograms) {
  * @returns {string}
  */
 function getDescription(descriptions) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getDescription ».
+  const descriptionsfr = descriptions.filter((description) => description.language === 'fr');
+  const latest = descriptionsfr.at(-1);
+  return latest.flavor_text.replace(/\s+/g, ' ').trim()
 }
 
 /**
@@ -179,7 +185,7 @@ function getDescription(descriptions) {
  * @returns {{key: string, label: string}[]}
  */
 function getTypes(rawTypes, typesList) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getTypes et getAbilities ».
+
 }
 
 /**
