@@ -6,10 +6,7 @@ require __DIR__ . '/src/db.php';
 
 $pageTitle = 'Mes équipes';
 
-// TODO 3 ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 7, section « TODO 3 ».
-//   Une requête qui donne une ligne par membre d'équipe, l'équipe la plus récente en premier, les membres dans leur ordre,
-//   avec ces colonnes : id, name, created_at (de l'équipe), pokemon_id et pokemon_name.
-
+// Une ligne par membre : les trois tables reliées par leurs clés.
 $sql = 'SELECT t.id, t.name, t.created_at, p.id AS pokemon_id, p.name AS pokemon_name
         FROM team t
         JOIN team_member m ON m.team_id = t.id
@@ -18,7 +15,6 @@ $sql = 'SELECT t.id, t.name, t.created_at, p.id AS pokemon_id, p.name AS pokemon
 
 // Fourni : une ligne par membre, regroupées par équipe.
 $teams = [];
-
 foreach (getDb()->query($sql) as $row) {
     $teams[$row['id']]['name'] = $row['name'];
     $teams[$row['id']]['created_at'] = $row['created_at'];
@@ -27,7 +23,6 @@ foreach (getDb()->query($sql) as $row) {
 
 require __DIR__ . '/partials/header.php';
 ?>
-
 <?php if (isset($_GET['error'])): ?>
   <p class="toast">Équipe non enregistrée : donnez-lui un nom (40 caractères au plus) et ajoutez au moins un Pokémon.</p>
 <?php elseif (isset($_GET['saved'])): ?>
@@ -43,11 +38,8 @@ require __DIR__ . '/partials/header.php';
 <ul class="saved-teams">
   <?php foreach ($teams as $teamId => $team): ?>
     <li class="saved-team">
-
-      <h2 class="saved-team-name"><?= htmlspecialchars($team['name']) /* TODO 4 ★★ À toi de jouer : échappe ce nom, il a été tapé par un utilisateur. Pourquoi, découpage et indices : page de l'étape 7, section « TODO 4 ». */ ?></h2>
-
+      <h2 class="saved-team-name"><?= htmlspecialchars($team['name']) ?></h2>
       <p class="saved-team-date">Enregistrée le <?= date('d/m/Y à H:i', strtotime($team['created_at'])) ?></p>
-
       <ul class="saved-team-members">
         <?php foreach ($team['members'] as $member): ?>
           <li>
@@ -56,14 +48,11 @@ require __DIR__ . '/partials/header.php';
           </li>
         <?php endforeach; ?>
       </ul>
-
       <form class="saved-team-delete" method="post" action="delete-team.php">
         <input type="hidden" name="id" value="<?= (int) $teamId ?>">
         <button type="submit" class="chip">Supprimer</button>
       </form>
-
     </li>
   <?php endforeach; ?>
 </ul>
-
 <?php require __DIR__ . '/partials/footer.php'; ?>
