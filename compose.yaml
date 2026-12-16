@@ -9,8 +9,22 @@ services:
     volumes:
       - db-data:/var/lib/mysql # the data survives the container
       - ./database:/docker-entrypoint-initdb.d:ro # pokedex.sql, imported at the first start
+    healthcheck: # "healthy" once MariaDB accepts connections
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
 
-  # TODO ★ step 9 « L'application en compose »
+  # Step 9: the application, built from the Dockerfile.
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db # the name of the service is its address in the compose network
+      DB_PASSWORD: pokedex
+    depends_on:
+      db:
+        condition: service_healthy # wait for MariaDB before starting
 
   phpmyadmin:
     image: phpmyadmin:5
